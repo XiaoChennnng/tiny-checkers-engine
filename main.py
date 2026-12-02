@@ -69,12 +69,12 @@ def E(b,m):
   else:v=100+MT[i if d==0 else ((7-(i>>2))<<2)+(i&3)]
   s+=v if d==m else -v
  return s+s*(24-c)//60
-LIM=9000
-K=[0,0];T={};KI=[[-1,-1] for _ in range(40)];H=[0]*1024
+LIM=9000;GB=500000
+K=[0,0,0];T={};KI=[[-1,-1] for _ in range(40)];H=[0]*1024
 class Z(Exception):pass
 def N(b,m,d,a,e,n=1):
- K[0]+=1
- if K[0]>LIM:raise Z
+ K[0]+=1;K[2]+=1
+ if K[0]>(LIM if K[2]<GB else 1500):raise Z
  y=bytes(b)+bytes((m,));t=T.get(y)
  if t and t[0]>=d and(t[2]==0 or(t[2]==1 and t[1]>=e)or(t[2]==2 and t[1]<=a)):return t[1]
  s=L(b,m)
@@ -116,6 +116,6 @@ def Q(p,ms):
 while True:
  g=P("/game",{})
  if g["status"]=="done":break
- T.clear()
+ T.clear();K[2]=0
  while g["status"]=="your_move":
   g=P("/move",{"game":g["game"],"move":Q(g["position"].split(),g["legal_moves"])})
