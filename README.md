@@ -18,10 +18,14 @@ It plays the gauntlet through the env at `MAKEFUN_ENV_URL`: `POST /game` serves 
   go on, and crowning ends the move.
 * Alpha-beta with iterative deepening, a transposition table keyed by the board and side, the
   table's move tried first, captures ordered before quiet moves, and a forced-capture extension so a
-  leaf is never a position with a capture to make.
-* The evaluation is material, a man's advance, a back-rank guard and the centre for kings, plus an
-  exchange term.
-* The search is bounded by a node count, never a clock, so a replay plays the same game.
+  leaf is never a position with a capture to make (every jump extends, a single jump too).
+* The evaluation is material with a king worth 175 and a man 100, a man's advance, a back-rank guard
+  and the centre for kings, plus an exchange term. The king's weight is the one that moved the Elo
+  most: at 135 the engine drew lines it should have won.
+* The search is bounded by a node count (9,000 a move), never a clock, so a replay plays the same
+  game. The table is dropped at the start of every game and above 250,000 entries: a run left it to
+  grow to millions of entries, and the memory it took was the run's own worst enemy on the grader's
+  512 MB.
 
 ## Run it
 

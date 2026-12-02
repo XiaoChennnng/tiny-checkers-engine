@@ -65,11 +65,11 @@ def E(b,m):
   if not q:continue
   c+=1
   d=(q-1)>>1
-  if q&1==0:v=135+PC[i]
+  if q&1==0:v=175+PC[i]
   else:v=100+MT[i if d==0 else ((7-(i>>2))<<2)+(i&3)]
   s+=v if d==m else -v
  return s+s*(24-c)//60
-LIM=22000
+LIM=9000
 K=[0,0];T={};KI=[[-1,-1] for _ in range(40)];H=[0]*1024
 class Z(Exception):pass
 def N(b,m,d,a,e,n=1):
@@ -79,7 +79,7 @@ def N(b,m,d,a,e,n=1):
  if t and t[0]>=d and(t[2]==0 or(t[2]==1 and t[1]>=e)or(t[2]==2 and t[1]<=a)):return t[1]
  s=L(b,m)
  if not s:return -9000-d
- ext=d<1 and len(s[0])>2 and K[1]<4000
+ ext=d<1 and (len(s[0])>2 or abs(s[0][0]-s[0][1])in(7,9)) and K[1]<6000
  if d<1 and not ext:return E(b,m)
  if ext:K[1]+=1
  if len(s)>1:s.sort(key=lambda p:-(len(p)if len(p)>2 else 0))
@@ -99,6 +99,7 @@ def N(b,m,d,a,e,n=1):
  T[y]=(d,v,g,q)
  return v
 def Q(p,ms):
+ if len(T)>250000:T.clear()
  b=[W[c] for c in p[0]]
  m=0 if p[1]=="b" else 1
  ps=[[V(ord(t[i])-97,int(t[i+1])-1) for i in range(0,len(t),2)]for t in ms]
@@ -115,5 +116,6 @@ def Q(p,ms):
 while True:
  g=P("/game",{})
  if g["status"]=="done":break
+ T.clear()
  while g["status"]=="your_move":
   g=P("/move",{"game":g["game"],"move":Q(g["position"].split(),g["legal_moves"])})
